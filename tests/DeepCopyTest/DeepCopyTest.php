@@ -23,6 +23,7 @@ use DeepCopy\f011;
 use DeepCopy\f012\Suit;
 use DeepCopy\f013;
 use DeepCopy\f014;
+use DeepCopy\f015;
 use DeepCopy\Filter\ChainableFilter;
 use DeepCopy\Filter\Doctrine\DoctrineProxyFilter;
 use DeepCopy\Filter\KeepFilter;
@@ -209,6 +210,20 @@ class DeepCopyTest extends TestCase
         $copy = $deepCopy->copy($object);
 
         $this->assertFalse($copy->di->cloned);
+    }
+
+    /**
+     * @requires PHP 8.4
+     */
+    public function test_it_skips_virtual_properties_when_copying_their_backing_data()
+    {
+        $object = new f015\VirtualProperty();
+        $object->value = new stdClass();
+
+        $copy = deep_copy($object);
+
+        $this->assertNotSame($object->value, $copy->value);
+        $this->assertSame($copy->value, $copy->alias);
     }
 
     public function test_it_copies_the_private_properties_of_the_parent_class()

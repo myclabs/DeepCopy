@@ -229,6 +229,11 @@ class DeepCopy
             return;
         }
 
+        // Virtual properties have no stored value to copy.
+        if (PHP_VERSION_ID >= 80400 && $property->isVirtual()) {
+            return;
+        }
+
         // Ignore readonly properties
         if (method_exists($property, 'isReadOnly') && $property->isReadOnly()) {
             return;
