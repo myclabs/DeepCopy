@@ -4,12 +4,22 @@ namespace DeepCopyTest\Matcher;
 
 use DeepCopy\Matcher\PropertyMatcher;
 use PHPUnit\Framework\TestCase;
+use stdClass;
 
 /**
  * @covers \DeepCopy\Matcher\PropertyMatcher
  */
 class PropertyMatcherTest extends TestCase
 {
+    public function test_it_distinguishes_numeric_property_names(): void
+    {
+        $object = (object) ['1' => 'first', '01' => 'second'];
+        $matcher = new PropertyMatcher(stdClass::class, '1');
+
+        $this->assertTrue($matcher->matches($object, '1'));
+        $this->assertFalse($matcher->matches($object, '01'));
+    }
+
     /**
      * @dataProvider providePairs
      */

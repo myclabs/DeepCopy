@@ -28,6 +28,6 @@ class PropertyMatcher implements Matcher
      */
     public function matches(object $object, string $property)
     {
-        return ($object instanceof $this->class) && $property == $this->property;
+        return ($object instanceof $this->class) && $property === $this->property;
     }
 }

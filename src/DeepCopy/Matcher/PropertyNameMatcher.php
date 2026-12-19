@@ -24,6 +24,6 @@ class PropertyNameMatcher implements Matcher
      */
     public function matches(object $object, string $property)
     {
-        return $property == $this->property;
+        return $property === $this->property;
     }
 }
